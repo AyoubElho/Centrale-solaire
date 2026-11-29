@@ -1713,7 +1713,7 @@ async function generatePresentation() {
       slide.addImage({ path: panelsImg, x: 1.0, y: 2.45, w: 4.1, h: 2.4 });
     }
     slide.addText(
-      '• Panneau sain : erreur résiduelle bleue (nulle).\n• Point chaud (hotspot) : zone thermique rouge vif impossible à reconstruire par le modèle sain.\n• Fissure structurelle : mise en évidence automatique.',
+      '• Panneau sain : erreur résiduelle faible.\n• Point chaud (hotspot) : écart de reconstruction localisé.\n• Fissure : exemple de zone anormale mise en évidence.',
       {
         x: 1.0,
         y: 5.0,

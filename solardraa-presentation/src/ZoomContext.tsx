@@ -53,6 +53,11 @@ export function useZoomModal() {
 
 function ZoomModalDialog() {
   const { activeItem, closeZoom } = useZoomModal();
+  const [imageZoom, setImageZoom] = useState(1);
+
+  useEffect(() => {
+    setImageZoom(1);
+  }, [activeItem?.id]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -139,11 +144,17 @@ function ZoomModalDialog() {
                 </div>
               ) : (
                 <div className="zoomed-image-viewport w-full flex flex-col items-center justify-center p-2">
-                  <div className="bg-white p-3 sm:p-4 rounded-xl shadow-2xl max-w-4xl max-h-[58vh] flex items-center justify-center border border-[#355c8c]">
+                  <div className="flex items-center gap-2 mb-3" aria-label="Zoom de l'image">
+                    <button type="button" onClick={() => setImageZoom(z => Math.max(1, z - 0.25))} disabled={imageZoom === 1} className="px-3 py-1 rounded bg-[#1b3456] text-white disabled:opacity-40" aria-label="Réduire le zoom">−</button>
+                    <span className="text-sm text-white" aria-live="polite">{imageZoom * 100} %</span>
+                    <button type="button" onClick={() => setImageZoom(z => Math.min(3, z + 0.25))} disabled={imageZoom === 3} className="px-3 py-1 rounded bg-[#1b3456] text-white disabled:opacity-40" aria-label="Augmenter le zoom">+</button>
+                  </div>
+                  <div className="bg-white p-3 sm:p-4 rounded-xl shadow-2xl w-full max-w-4xl max-h-[58vh] overflow-auto border border-[#355c8c]">
                     <img
                       src={activeItem.imageSrc}
                       alt={activeItem.title}
-                      className="max-h-[52vh] w-auto max-w-full object-contain rounded"
+                      className={imageZoom === 1 ? 'max-h-[52vh] w-auto max-w-full object-contain rounded mx-auto' : 'h-auto max-w-none rounded'}
+                      style={imageZoom === 1 ? undefined : { width: `${imageZoom * 100}%` }}
                     />
                   </div>
                   {activeItem.imageDesc && (
@@ -159,7 +170,7 @@ function ZoomModalDialog() {
             <div className="px-5 py-2.5 border-t border-[#1e3859] bg-[#081526] flex items-center justify-between text-[11px] text-[#7d9ebf]">
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#73d9bb] animate-pulse" />
-                <span>Survolez les courbes ou barres pour inspecter les valeurs exactes.</span>
+                <span>{activeItem.type === 'chart' ? 'Survolez les courbes ou barres pour inspecter les valeurs exactes.' : "Utilisez + et − pour zoomer, puis faites défiler l’image."}</span>
               </div>
               <div className="flex items-center gap-3">
                 <span>Cliquez en dehors ou sur Fermer [Échap]</span>
