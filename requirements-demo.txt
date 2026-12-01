@@ -1,6 +1,6 @@
 streamlit>=1.66
-tensorflow>=2.16
-numpy
+tensorflow>=2.18
+numpy>=2.0,<3.0
 pandas
 pillow
 matplotlib>=3.8
